@@ -1,7 +1,7 @@
 import { dayType, departures, isWeekend, seoulNow, upcoming } from "./schedule.js";
 
 const $ = (selector) => document.querySelector(selector);
-const state = { direction: "outbound", routeId: "all", date: seoulNow().date, override: null, routes: [], holidays: null };
+const state = { direction: "inbound", routeId: "all", date: seoulNow().date, override: null, routes: [], holidays: null };
 const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
 let nextDisplayKey = "";
 
