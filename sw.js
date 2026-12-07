@@ -1,5 +1,6 @@
 const CACHE_PREFIX = "jiwol-bus-";
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const BUILD_ID = "local";
+const CACHE_NAME = `${CACHE_PREFIX}v3-${BUILD_ID}`;
 const ASSETS = ["./index.html", "./style.css", "./app.js", "./schedule.js", "./favicon.svg", "./data/schedule.json"];
 const assetUrls = new Set([...ASSETS, "./data/holidays.json"].map((path) => new URL(path, self.location.href).href));
 

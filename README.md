@@ -29,6 +29,10 @@
 
 향후 법령이나 임시공휴일이 변경되면 목록을 다시 확인해야 합니다.
 
+## 배포 버전
+
+GitHub Actions가 `main`을 배포할 때 해당 커밋에 붙은 `26.12.0` 형식의 Git 태그를 페이지 하단에 표시합니다. 태그와 `main`을 한 번에 푸시하세요. 태그를 나중에 푸시했다면 Actions에서 `GitHub Pages 배포` 워크플로를 `main`으로 실행하면 반영됩니다.
+
 ## 다음 로드맵: 실시간 버스 API 연동
 
 [경기도 버스 Open API](https://www.gbis.go.kr/gbis2014/publicService.action?cmd=openApiInfo)를 연결해 실제 운행 위치와 정류소 도착 예정 정보를 반영합니다.

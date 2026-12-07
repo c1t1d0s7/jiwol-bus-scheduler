@@ -1,0 +1,46 @@
+name: GitHub Pages 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: 배포 파일에 버전 넣기
+        shell: bash
+        run: |
+          version=$(git tag --points-at HEAD --sort=-version:refname | awk '/^[0-9]+\.[0-9]+\.[0-9]+$/ && !found { print; found = 1 }')
+          revision=$(git rev-parse HEAD)
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          if [[ -n "$version" ]]; then
+            sed "s|<!-- release-version -->|<div>버전 $version</div>|" index.html > _site/index.html
+          fi
+          sed "s/^const BUILD_ID = \"local\";$/const BUILD_ID = \"$revision${version:+-$version}\";/" sw.js > _site/sw.js
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
